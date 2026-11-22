@@ -1,3 +1,4 @@
 Manifest.toml
 test/Manifest.toml
 test/data/
+/vignette/*.pdf
