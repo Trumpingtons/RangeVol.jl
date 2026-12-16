@@ -1,57 +1,37 @@
 % Pollis Domain Packages: Range-based volatility (RangeVol.jl) -- draft 1 (28 October 2026)
 % Compile with: latexmk -pdf RangeVol.tex && latexmk -c
-\input{newmethods_style}
+\documentclass{pollis}
+\title{RangeVol: volatility from the day's high and low}
+\subtitle{The open, high, low and close of each day say more about volatility than the closes alone: six classical
+   estimators that use them, and the log range of Alizadeh, Brandt and Diebold.}
+\kicker{Volatility}
+\series{Domain Packages}
+\author{2026 Antonio Saragga Seabra}
+\date{Draft, 28 October 2026}
+\license{\href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}}
+\contact{contact@pollis.org}
+\credit{Package written and tested with Claude Code (Anthropic) in Pollis.}
 
-% A package Pollis needs for a panel of its own, not one that reproduces a paper: its own header, key facts and credit
-\renewcommand{\nmdate}{28 October 2026}
-\fancyfoot[L]{\footnotesize\color{soft}\textbf{Pollis}\enspace Domain Packages\enspace·\enspace\nmtheme}
-\renewcommand{\nmhead}[3]{%
-  \renewcommand{\nmtheme}{#1}%
-  \thispagestyle{fancy}%
-  \begin{minipage}[c]{13mm}\pollislogo{11mm}\end{minipage}%
-  \begin{minipage}[c]{\dimexpr\linewidth-13mm\relax}
-    {\color{navy}\Large\bfseries Pollis}\enspace{\color{soft}Domain Packages}\hfill
-    {\color{deepamber}\small\bfseries\MakeUppercase{#1}}
-  \end{minipage}\par\vspace{7mm}
-  {\color{navy}\fontsize{22}{26}\selectfont\bfseries #2}\par\vspace{4pt}
-  {\color{soft}\large #3}\par\vspace{5mm}}
-\renewcommand{\factsheet}[4]{%
-  \begin{tcolorbox}[enhanced, colback=pale, colframe=pale, boxrule=0pt, sharp corners,
-    left=7pt, right=7pt, top=5pt, bottom=5pt, fontupper=\small]
-  \begin{tabularx}{\linewidth}{@{}>{\leavevmode\bfseries\color{navy}}p{27mm}>{\leavevmode}X@{}}
-  In Pollis & #1\\
-  Missing in Julia & #2\\
-  Package & #3\\
-  Tests & #4
-  \end{tabularx}
-  \end{tcolorbox}}
-\renewcommand{\nmcredit}{%
-  \par\vfill
-  \begin{minipage}[b]{0.78\linewidth}\footnotesize\color{soft}
-  Package written and tested with Claude Code (Anthropic) in Pollis.\par
-  \textcopyright\ 2026 Antonio Saragga Seabra\enspace·\enspace Licensed under \href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}\enspace·\enspace Draft, \nmdate
-  \end{minipage}\hfill
-  \begin{minipage}[b]{0.18\linewidth}\raggedleft\pollislogo{9mm}\par\vspace{2pt}{\footnotesize contact@pollis.org}\end{minipage}}
 
+
+\setcounter{secnumdepth}{0}
 
 \begin{document}
 \emergencystretch=3em
 
-\nmhead{Volatility}
-  {RangeVol: volatility from the day's high and low}
-  {The open, high, low and close of each day say more about volatility than the closes alone: six classical
-   estimators that use them, and the log range of Alizadeh, Brandt and Diebold.}
+\maketitle
 
-\factsheet
-  {The \emph{Measuring Volatility} panel, in Extend > Financial Econometrics, the first panel of the Financial
-   Econometrics Toolbox.}
-  {the range-based estimators of Parkinson, Garman and Klass, Rogers and Satchell, and Yang and Zhang, with
-   close-to-close as the baseline, for daily OHLC prices. R has them in TTR's \fn{volatility()}; Julia had none.}
-  {\fn{RangeVol.jl}, from GitHub:\newline \fn{Pkg.add(url = "https://github.com/Trumpingtons/RangeVol.jl")}.}
-  {38 tests: 18 against TTR on three datasets (AAPL, the S\&P 500, simulated), 15 on simulated prices, 5 of argument checks. Recomputed today, the six
-   estimators agree with TTR 0.24.4 to $2.0\times10^{-14}$ or closer.}
+\begin{factsheet}
+\fact{In Pollis}{The \emph{Measuring Volatility} panel, in Extend > Financial Econometrics, the first panel of the Financial
+  Econometrics Toolbox.}
+\fact{Missing in Julia}{the range-based estimators of Parkinson, Garman and Klass, Rogers and Satchell, and Yang and Zhang, with
+  close-to-close as the baseline, for daily OHLC prices. R has them in TTR's \fn{volatility()}; Julia had none.}
+\fact{Package}{\fn{RangeVol.jl}, from GitHub:\newline \fn{Pkg.add(url = "https://github.com/Trumpingtons/RangeVol.jl")}.}
+\fact{Tests}{38 tests: 18 against TTR on three datasets (AAPL, the S\&P 500, simulated), 15 on simulated prices, 5 of argument checks. Recomputed today, the six
+  estimators agree with TTR 0.24.4 to $2.0\times10^{-14}$ or closer.}
+\end{factsheet}
 
-\nmsection{Why a package}
+\section{Why a package}
 The usual estimate of volatility is the standard deviation of daily returns, close to close. It ignores what happened
 during the day: a day that ends where it started may have travelled far in between. \nmcite{parkinson1980}{Parkinson
 (1980)} showed that the high and low of the day, in a random walk, estimate the variance about five times as
@@ -61,7 +41,7 @@ the move overnight, between one close and the next open. Daily OHLC prices are w
 estimators come at no cost in data. Pollis' panel needed them in Julia, with the same conventions as TTR, so that a
 result can be checked in R.
 
-\nmsub{Where they are used}
+\subsection{Where they are used}
 \begin{itemize}
   \item \textbf{Historical volatility} of stocks, indices, currencies and commodities, for risk measures and option
     pricing, when intraday data are not available.
@@ -71,7 +51,7 @@ result can be checked in R.
     volatility models (\nmcite{abd2002}{Alizadeh, Brandt and Diebold 2002}).
 \end{itemize}
 
-\nmsection{The method}
+\section{The method}
 For $n$ days with open $O_t$, high $H_t$, low $L_t$ and close $C_t$, each function returns $\sqrt{\hat\sigma^2 \cdot
 k}$, where $\hat\sigma^2$ is the daily variance and $k$ is \fn{trading\_periods}: 1 by default, for daily
 volatility; 252 to annualise a stock's, as TTR's \fn{N = 252} does.
@@ -90,7 +70,7 @@ variance; $\kappa$ is the weight that minimizes the variance of the estimate. Pa
 estimators assume no drift and no move overnight; Rogers and Satchell's allows for a drift; the last two include the
 overnight move, and Yang and Zhang's allows for both.
 
-\nmsub{The log range}
+\subsection{The log range}
 \fn{alizadeh\_brandt\_diebold(h, l)} returns a vector: the log range of each day, $\ln(\ln H_t - \ln L_t)$, the
 logarithm of the range of the log price (\nmcite{abd2002}{Alizadeh, Brandt and Diebold 2002}). It is close to Gaussian,
 with a mean that moves one for one with $\ln\sigma_t$, which makes it an observation of volatility for a state-space
@@ -98,8 +78,8 @@ model; a day whose high equals its low gives $-\infty$, to be dropped. Over 100,
 log range had skewness 0.139 and kurtosis 2.758, with a mean of $0.384 + \ln\sigma$ and a standard deviation of 0.299;
 the range itself, \fn{exp.(alizadeh\_brandt\_diebold(h, l))}, had skewness 0.962 and kurtosis 4.176.
 
-\nmsection{A worked example}
-\nmsub{The S\&P 500 in 2023}
+\section{A worked example}
+\subsection{The S\&P 500 in 2023}
 The \fn{sp500} dataset of PollisDatasets.jl has the daily open, high, low and close of the S\&P 500 since 1985 (Yahoo!
 Finance, CC0); 2023 has 250 trading days.
 \begin{nbox}{}
@@ -121,14 +101,14 @@ overnight, 0.120. For AAPL, from Yahoo! Finance through R's quantmod, the first 
 two 0.213, above close-to-close's 0.199: a single stock moves more between one close and the next open, as earnings
 and news released outside trading hours would make it, and the first three miss it.
 
-\nmsub{What the data must be}
+\subsection{What the data must be}
 The estimators assume that the open, high, low and close come from one session. Before 2006, the open of the
 S\&P 500 in Yahoo's data is usually a copy of the previous close, so the move overnight is zero and the open-to-close
 return is the whole day's: use the range-based estimators that need the open only from 2008 on. Some sources of
 currency prices set the close equal to the open; check before trusting a range-based estimate.
 
-\nmsection{What the tests show}
-\nmsub{Against R}
+\section{What the tests show}
+\subsection{Against R}
 \fn{test/generate\_data.R} downloads AAPL from Yahoo! Finance and the S\&P 500 of 2023 from PollisDatasets.jl, simulates a third series, and saves TTR 0.24.4's
 \fn{volatility()} of each with \fn{N = 252}, over the whole series (\fn{n = nrow} for the first four, \fn{n = nrow - 1}
 for the two with an overnight term, whose window counts pairs of days). The estimates RangeVol computes today differ
@@ -136,7 +116,7 @@ from TTR's by at most $2.0\times10^{-14}$, relative, in each of the 18; running 
 about 15 digits. The test suite computes RangeVol's estimates from the saved prices and compares them with TTR's at a
 relative tolerance of $10^{-10}$.
 
-\nmsub{By simulation}
+\subsection{By simulation}
 \fn{vignette/simulation.jl} draws prices whose log moves as a random walk, with a daily standard deviation of 0.0126,
 in 390 steps a day (one a minute) or 23,400 (one a second), with or without a move overnight; 2,000 samples of 250
 days, or 400 at seconds. The table gives the mean of each daily variance over the true one, and the efficiency: the
@@ -158,12 +138,12 @@ Garman and Klass's and 6 for Rogers and Satchell's. A high and low observed once
 and the range-based estimators then understate the variance by 6 to 9 per cent; once a second, by less than 1. With
 a move overnight, the first three miss it, as in AAPL, and only the last two stay close to the truth.
 
-\nmsub{The rest}
+\subsection{The rest}
 \fn{test/runtests.jl}: 15 tests that each estimator is positive and within 10 per cent of the volatility of 500
 simulated days, each drawn in 390 steps with its high and low taken from the path, and that the log range is the
 logarithm of the range; and 5 that wrong arguments (vectors of different lengths, too few days) throw.
 
-\nmsection{Still open}
+\section{Still open}
 \begin{itemize}
   \item \textbf{Rolling windows.} TTR's \fn{volatility()} returns an estimate for each window of $n$ days; RangeVol
     returns one for the whole series.
@@ -171,7 +151,7 @@ logarithm of the range; and 5 that wrong arguments (vectors of different lengths
     $\kappa$ assumes that the drift is small; neither is offered.
 \end{itemize}
 
-\nmsection{References}
+\section{References}
 {\footnotesize
 \nmref{abd2002}{Alizadeh, S., Brandt, M.\,W. and Diebold, F.\,X. (2002). Range-based estimation of stochastic volatility models. \emph{Journal of Finance} 57(3), 1047--1091. \nmdoi{10.1111/1540-6261.00454}}
 \nmref{gk1980}{Garman, M.\,B. and Klass, M.\,J. (1980). On the estimation of security price volatilities from historical data. \emph{Journal of Business} 53(1), 67--78. \nmdoi{10.1086/296072}}
@@ -181,5 +161,5 @@ logarithm of the range; and 5 that wrong arguments (vectors of different lengths
 \nmref{software}{Software: Ulrich, J., TTR, and Ryan, J.\,A. and Ulrich, J.\,M., quantmod (R); PollisDatasets.jl; CSV.jl, Tables.jl, StableRNGs.jl and Statistics (MIT).}
 }
 
-\nmcredit
+\makecredit
 \end{document}
