@@ -129,7 +129,7 @@ The tests compute RangeVol's estimates from the saved prices; `julia --project=t
 
 ## Vignette
 
-[RangeVol: volatility from the day's high and low](vignette/RangeVol.tex), its LaTeX source: Pollis compiles it in Help > Documentation > Package Vignettes.
+[RangeVol: volatility from the day's high and low](vignette/RangeVol.tex), its LaTeX source: Pollis compiles it in Help > Documentation > Domain Package Vignettes.
 
 ## References
 
